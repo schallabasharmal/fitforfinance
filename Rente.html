@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Die Rentenkasse sind wir</title>
+<meta name="claude:search" content="Ein kurzes Lernspiel für zwei Personen an einem Tablet. Man stellt ein, wie viel Euro Arbeitende in die Rentenkasse zahlen, und sieht sofort, wer damit seine Kosten decken kann: 1962, heute und 2085. Danach wählt man eigene Kosten im Alter für einen Rentencheck. Gelber Hintergrund, gezeichnete Figuren. Auch: Simulation zum Umlageverfahren, Rentenspiel.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--y:#ffd25e;--ink:#17324d;--w:#fff;--o:#c2410c;--b:#dcebf7;--g:#1f7a4d}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--y);color:var(--ink);font:500 18px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,.num{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.05;margin:0;font-weight:800}
+h2{font-size:clamp(30px,4.6vw,44px)}p{margin:0}
+button{font:800 18px/1.2 Nunito,system-ui,sans-serif;color:var(--ink);border:3px solid var(--ink);background:var(--w);border-radius:14px;padding:12px 20px;min-height:52px;cursor:pointer;touch-action:manipulation}
+button.go{background:var(--o);color:#fff;border-color:var(--o)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid #1d6fd8;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--ink);color:#fff;display:flex;align-items:center;gap:16px;padding:10px max(16px,3vw)}
+header h1{font-size:24px;flex:1}
+#uhr{font-size:24px;font-variant-numeric:tabular-nums}
+#uhr.knapp{color:#ffb38a}
+main{max-width:1120px;margin:auto;padding:18px 16px 28px}
+section{display:grid;gap:14px}
+.kopf{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline}
+.kopf p{font-size:19px;flex:1 1 300px}
+.reihe{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.box{background:var(--w);border-radius:18px;padding:16px 20px}
+</style>
+<header><h1>Die Rentenkasse sind wir</h1><span id="uhr" class="num" role="timer" aria-label="Restzeit">8:00</span></header>
+<main>
+<style>
+.buehne{background:var(--w);border-radius:22px;padding:18px 14px;display:grid;grid-template-columns:minmax(0,3fr) 120px minmax(0,2fr);gap:8px;align-items:start}
+.seite{text-align:center}
+.seite h3{margin:0 0 6px;font-size:18px}
+.leute{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.mensch{width:72px;position:relative}.ihr{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--o);color:#fff;border-radius:9px;padding:0 9px;font:800 16px/1.4 Nunito,system-ui,sans-serif}
+.klein{font-size:16px}
+.gross{font-size:clamp(34px,6vw,56px);text-align:center}
+.mensch svg{width:70px;height:98px;display:block}
+.balken{position:relative;height:16px;margin:6px 4px 3px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff}.balken i{position:absolute;inset:0 auto 0 0;transition:width .25s}.balken::after{content:"";position:absolute;left:65.2%;top:0;bottom:0;width:3px;background:var(--ink)}
+.mensch b{font-size:15px;white-space:nowrap}
+.kasse{text-align:center;padding-top:26px}
+.kasse svg{width:100%;max-width:104px}
+.kasse b{font-size:17px;display:block}
+.stell{display:flex;align-items:center;justify-content:center;gap:16px;background:var(--b);border-radius:18px;padding:12px}
+.stell .num{font-size:40px;min-width:4.4em;text-align:center}
+.stell .num small{font:700 16px Nunito,system-ui,sans-serif;display:block}
+.stell button{width:68px;height:64px;font-size:34px;padding:0;line-height:1}
+.info{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:12px}.info .kosten{margin:4px 0}
+.info .box{padding:10px 16px}
+.info .num{font-size:28px;display:block}
+.tipp{border:3px dashed var(--ink);background:none}
+.scroll{overflow-x:auto}.rot{color:var(--o)}.regeln{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.regel{display:flex;gap:14px;align-items:center}.regel div{flex:none}.regel svg{width:62px;height:87px;flex:none;display:block}
+.kosten{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.kosten span{flex:1 1 auto;border:3px solid var(--ink);border-radius:12px;padding:4px 10px;font-size:16px;font-weight:700;line-height:1.25;text-align:center}
+.kosten small{display:block;font-size:14px}
+.kosten .ja{border-color:var(--g);background:#dff3e6}.kosten .nein{border-color:var(--o);background:#fde6da;color:#8f2f08}
+.strahl{position:relative;display:flex;justify-content:space-between;padding:0 6px;font-size:19px;border-bottom:6px solid var(--ink);padding-bottom:6px;margin-bottom:8px}
+.strahl b{width:4em;text-align:center}
+#punkt{position:absolute;bottom:-14px;width:22px;height:22px;border-radius:50%;background:var(--o);border:4px solid #fff;transform:translateX(-50%);transition:left 1.6s ease}
+#w-lob{margin-top:8px;font-weight:700}
+.leute.mini{gap:1px;justify-content:center;flex-wrap:wrap}.mini svg{width:34px;height:48px}.trenn{width:14px}
+@media(max-width:620px){.regeln{grid-template-columns:minmax(0,1fr)}.mini svg{width:17px;height:24px}.trenn{width:100%}.buehne{grid-template-columns:minmax(0,1fr)}.kasse{padding:0}.kasse svg{width:64px}.stell .num{min-width:2.6em}.info{grid-template-columns:minmax(0,1fr)}.info .num{font-size:22px}body{font-size:17px}}
+</style>
+<section id="s-start">
+  <div class="kopf"><h2>Ihr übernehmt die Rentenkasse</h2></div>
+  <div class="regeln"><div class="box regel"><div id="f-a"></div><p><b>Wer arbeitet,</b> hat 2.300 € im Monat und zahlt davon einen Teil in die Rentenkasse.</p></div>
+  <div class="box regel"><div id="f-r"></div><p><b>Wer in Rente ist,</b> lebt von dem Geld aus der Rentenkasse.</p></div></div>
+  <div class="box"><p class="num frage">Zum Leben braucht jeder 1.500 € im Monat</p><div class="kosten" id="k-start"></div><p>Steuern und Krankenversicherung sind schon abgezogen.</p></div>
+  <p class="box tipp"><b>Zur Vereinfachung:</b> Preise und Löhne bleiben in allen Jahren gleich, so wie heute. In Wirklichkeit ändern sie sich. So könnt ihr die Jahre besser vergleichen.</p>
+  <div class="reihe"><button class="go" id="los">Los geht’s</button><button id="zu3">Direkt zu Teil 3</button><span>Ihr spielt zu zweit und entscheidet gemeinsam.</span></div>
+</section>
+<section id="s-wechsel" hidden>
+  <div class="kopf"><h2 id="w-titel"></h2></div>
+  <div class="strahl" aria-hidden="true"><i id="punkt"></i><b>1962</b><b>Heute</b><b>2085</b></div>
+  <div class="buehne" id="b-wechsel"></div>
+  <div class="box" id="w-box" aria-live="polite"><p id="w-text" class="frage"></p><p class="num gross" id="w-zahl"></p></div>
+  <div class="reihe"><button class="go" id="w-weiter">Weiter</button><button id="direkt">Direkt zu 2085</button></div>
+</section>
+<section id="s-runde" hidden>
+  <div class="kopf"><h2 id="r-titel"></h2><p id="r-text"></p></div>
+  <div class="buehne" id="b-runde"></div>
+  <div class="stell"><button id="minus" aria-label="Weniger einzahlen">−</button><span class="num" aria-live="polite"><small>Jeder zahlt in die Kasse</small><span id="beitrag"></span></span><button id="plus" aria-label="Mehr einzahlen">+</button></div>
+  <div class="info" aria-live="polite"><div class="box">Wer arbeitet, behält<span class="num" id="i-a"></span><span id="i-a2"></span></div><div class="box">Wer in Rente ist, bekommt <span class="num" style="display:inline-block" id="i-r"></span><div class="kosten" id="k-runde"></div></div></div>
+  <p class="box tipp" id="tipptext" hidden></p>
+  <p class="klein">Vereinfacht: Preise und Löhne sind in allen Jahren gleich, so wie heute.</p>
+  <div class="reihe"><button class="go" id="fest">So entscheiden wir</button><button id="tipp">Tipp</button></div>
+</section>
+<style>
+table{width:100%;border-collapse:collapse;background:var(--w);border-radius:18px;overflow:hidden}
+th,td{padding:10px 12px;text-align:center;border-top:2px solid var(--b)}
+th:first-child,td:first-child{text-align:left}
+thead th{border:0;background:var(--b);font-size:16px;line-height:1.2}
+td{font-weight:800;white-space:nowrap}#c-auftrag{display:grid;gap:8px;margin-top:6px}
+.frage{font-size:clamp(22px,3vw,28px)}
+.luecke{display:inline-block;min-width:5em;border-bottom:3px solid var(--ink);text-align:center;font-weight:800;color:var(--g)}
+.satz{line-height:2}
+@media(max-width:620px){th,td{padding:8px 5px;font-size:15px}thead th{font-size:13px}}
+</style>
+<section id="s-ende" hidden>
+  <h2>Teil 1: Euer Ergebnis</h2>
+  <div class="scroll"><table><thead><tr><th>Jahr</th><th>Arbeitende und Rentner</th><th>Jeder zahlt</th><th>Arbeitende behalten</th><th>Rentner bekommen</th><th>Nötig für volle Rente</th></tr></thead><tbody id="tab"></tbody></table></div>
+  <p>Rot heißt: weniger als 1.500 €. 2085 ist eine Schätzung. Zur Vereinfachung sind Preise und Löhne in allen Jahren gleich.</p>
+  <p class="num frage">Was heißt das für eure Rente im Jahr 2085?</p>
+  <div class="box"><p>Schreibt einen Satz auf euer Arbeitsblatt:</p><p class="satz" id="anfang"><b>Unser Spiel zeigt: …</b></p>
+    <div id="hilfe" hidden><p class="satz">Unser Spiel zeigt: Immer <span class="luecke" id="l0">&nbsp;</span> Menschen zahlen für immer <span class="luecke" id="l1">&nbsp;</span> Rentner ein. Deshalb <span class="luecke" id="l2">&nbsp;</span> das Geld nicht.</p><div class="reihe" id="worte"></div><p id="lob" aria-live="polite"></p></div></div>
+  <div class="reihe"><button class="go" id="fertig">Unser Satz steht</button><button id="satzhilfe">Hilfe beim Satz</button><button id="neu">Neu starten</button></div>
+</section>
+<section id="s-lesen" hidden>
+  <h2>Teil 2: Warum ist das so?</h2>
+  <div class="box"><p class="num frage">Legt das iPad zur Seite und lest den Infotext.</p><p>Füllt danach Teil 2 auf eurem Arbeitsblatt aus.</p></div>
+  <div class="reihe"><button class="go" id="gelesen">Teil 2 ist fertig: weiter zu Teil 3</button></div>
+</section>
+<style>
+.zeile{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1.4fr));gap:8px;align-items:center;padding:7px 0;border-top:2px solid var(--b)}
+.zeile:first-child{border:0}.zeile button{padding:6px 4px;line-height:1.15}.zeile small{display:block;font-weight:700;font-size:15px}
+.zeile button[aria-pressed=true]{background:var(--ink);color:#fff}
+.summe{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}.summe .num{font-size:36px}
+@media(max-width:620px){.zeile{grid-template-columns:repeat(3,minmax(0,1fr))}.zeile b{grid-column:1/-1}}
+</style>
+<section id="s-check" hidden>
+  <div class="kopf"><h2>Teil 3: Was brauchst du?</h2><p>Jeder für sich: Wie möchtest du im Alter leben? Tippe in jeder Zeile an, was zu dir passt. Die Preise sind die von heute.</p></div>
+  <div class="box" id="wahl"></div>
+  <div class="box" aria-live="polite"><div class="summe"><span>Meine Kosten im Monat</span><span class="num" id="c-summe"></span><span id="c-rest"></span></div>
+    <div id="c-auftrag" hidden><p>Beispiel für die gesetzliche Rente: <b>1.048 €</b> im Monat. So viel bleibt nach heutigem Stand, wenn jemand 45 Jahre lang 2.800 € brutto verdient hat.</p><p><b>Rechne auf dem Arbeitsblatt:</b> meine Kosten − 1.048 € = meine Rentenlücke. Schreibe danach dein Fazit.</p><p class="num frage" id="c-loes" hidden></p></div></div>
+  <div class="reihe"><button class="go" id="pruef" hidden>Ergebnis prüfen</button><button id="c-neu">Auswahl löschen</button><button id="c-zur">Zurück zum Start</button></div>
+</section>
+</main>
+<style>
+#zeit{position:fixed;inset:0;background:rgb(23 50 77/.85);display:grid;place-items:center;padding:16px}
+#zeit .box{max-width:460px;display:grid;gap:14px;text-align:center}
+</style>
+<div id="zeit" role="dialog" aria-modal="true" aria-labelledby="z-t" hidden><div class="box"><h2 id="z-t">Die Zeit ist um</h2><p>Schreibt jetzt euren Satz auf das Arbeitsblatt.</p><button class="go" id="z-ok">Zum Ergebnis</button></div></div>
+<script>
+{
+const $=i=>document.getElementById(i), DAUER=480, HAT=2300, BRAUCHT=1500, STUFE=125, RENTE=1048;
+const R={alt:{t:'1962',A:[0,1,2,3,4,5],R:[6],n:250,x:'6 Personen zahlen für 1 Rentner. Erhöht den Beitrag, bis der Rentner 1.500 € hat.'},
+ heute:{t:'Heute',A:[2,3,4,5],R:[0,1],n:750,x:'4 Personen zahlen für 2 Rentner. Der Beitrag steht noch auf 250 €. Reicht das? Entscheidet neu.'},
+ z:{t:'2085',A:[8,9,10,11],R:[4,5,7],n:1125,x:'4 Jüngere zahlen für 3 Rentner. Einer davon seid ihr. Wie viel sollen die Jüngeren zahlen? (2085 ist eine Schätzung.)'}};
+for(const k in R){R[k].p=R[k].A.length;R[k].r=R[k].R.length}
+const KOST=[['Miete',720,550,1000],['Essen',280,220,400],['Strom, Handy',110,80,160],['Arzt, Kleidung',100,60,180],['Freizeit, unterwegs',290,140,800]];
+const LAGE={alt:0,heute:1,z:2}, LW=['weniger','mehr','reicht'];
+const NEU=()=>({v:2,seite:'start',von:'alt',nach:'heute',da:false,runde:'alt',b:0,erg:{},tipp:false,hilfe:false,wort:0,ende:0,zeitweg:false,wahl:[null,null,null,null,null],pr:false});
+let S=NEU();
+const eu=n=>Math.round(n).toLocaleString('de-DE')+' €', rente=(q,b)=>q.p*b/q.r, reicht=n=>n>=BRAUCHT-.5;
+const HEMD=['#2f7dc4','#1f8a5b','#c2410c','#7b4fb0','#0f8b8d','#b83262','#8a6f9e','#2f5d46','#c99a06','#56697c','#d0527a','#2b8fb3'], HAUT=['#f2c9a1','#a86f45','#e0ac7e','#6f4628','#f6d5b5','#c98f62'], HAAR=['#4a2c17','#1b1512','#8a5a2b','#15100d','#b9772f','#2b1d14'];
+function mund(l){return l>1?'M29 38q8 8 16 0':l?'M30 41h14':'M29 43q8-7 16 0'}
+function figur(i,alt,l){const c=HEMD[i],k=HAUT[i%6],h=alt?'#d9dde2':HAAR[i%6];
+ return `<svg viewBox="0 0 74 104" aria-hidden="true">${alt?'<path d="M10 52v50M10 78h50v24" stroke="#7a4a22" stroke-width="6" fill="none" stroke-linecap="round"/>':''}
+ <path d="${alt?'M22 78h30v10H40v14':'M28 78v24M46 78v24'}" stroke="#2b3f55" stroke-width="12" fill="none" stroke-linejoin="round"/>
+ <path d="M16 86V66q0-14 14-14h14q14 0 14 14v20z" fill="${c}"/><path d="M46 52q12 1 12 14v20H48z" fill="#000" opacity=".14"/>
+ <circle cx="37" cy="30" r="19" fill="${k}"/><path d="${i%2?'M17 34Q14 8 37 8t20 26q-3-13-14-16-14 4-26 16z':'M18 26Q20 8 38 8t18 18q-8-8-20-8-10 0-18 8z'}" fill="${h}"/>
+ <circle cx="30" cy="31" r="2.3" fill="#1b1512"/><circle cx="44" cy="31" r="2.3" fill="#1b1512"/>${alt?'<path d="M24 31a6 6 0 1 0 12 0a6 6 0 1 0-12 0M38 31a6 6 0 1 0 12 0a6 6 0 1 0-12 0M36 31h2" fill="none" stroke="#39424d" stroke-width="1.6"/>':''}
+ <path d="${mund(l)}" fill="none" stroke="#1b1512" stroke-width="2.4" stroke-linecap="round"/></svg>`}
+const ihr=i=>i===7?'<span class="ihr">Ihr</span>':'';
+const HAUS='<svg viewBox="0 0 104 84" aria-hidden="true"><path d="M6 32 52 6l46 26z" fill="#17324d"/><path d="M12 36h80v40H12z" fill="#dcebf7"/><path d="M22 38v36M42 38v36M62 38v36M82 38v36" stroke="#17324d" stroke-width="8"/><path d="M6 78h92" stroke="#17324d" stroke-width="8"/></svg>';
+const laune=w=>reicht(w)?2:w>=1000?1:0;
+function buehne(el,q,b){const m=(n,alt,w)=>n.map(i=>`<div class="mensch">${ihr(i)}${figur(i,alt,laune(w))}<div class="balken"><i style="width:${Math.min(100,w/HAT*100)}%;background:${reicht(w)?'#3fa86f':'#e2622b'}"></i></div><b class="${reicht(w)?'':'rot'}">${eu(w)}</b></div>`).join('');
+ el.innerHTML=`<div class="seite"><h3>${q.p} arbeiten</h3><div class="leute">${m(q.A,0,HAT-b)}</div></div><div class="kasse">${HAUS}<b>Rentenkasse</b><span class="num" style="font-size:25px">${eu(q.p*b)}</span></div><div class="seite"><h3>${q.r} in Rente</h3><div class="leute">${m(q.R,1,rente(q,b))}</div></div>`}
+function kosten(el,r){let n=r;el.innerHTML=KOST.map(([k,v])=>{const ja=n>=v-.5;n=ja?n-v:0;return `<span class="${r===undefined?'':ja?'ja':'nein'}">${k}<small>${eu(v)}${r===undefined?'':ja?': bezahlt':': fehlt'}</small></span>`}).join('')}
+const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;let lauf=0;
+function gruppe(q,schule){const m=(n,alt)=>n.map(i=>`<div class="mensch" data-id="${i}">${ihr(i)}${figur(i,alt,2)}</div>`).join('');return `<div class="seite"><h3>${q.p} arbeiten</h3><div class="leute">${m(q.A,0)}</div></div><div class="seite">${schule?'<h3>Schule</h3><div class="leute">'+m([7],0)+'</div>':''}</div><div class="seite"><h3>${q.r} in Rente</h3><div class="leute">${m(q.R,1)}</div></div>`}
+function wechsel(){const v=R[S.von],n=R[S.nach],el=$('b-wechsel'),id=++lauf,p=$('punkt'),z=S.nach==='z';
+ const setz=q=>p.style.left=['calc(2em + 6px)','50%','calc(100% - 2em - 6px)'][LAGE[q]];
+ p.style.transition='none';setz(S.von);el.innerHTML=gruppe(v,z);
+ setTimeout(()=>{if(id!==lauf)return;const alt={};for(const e of el.querySelectorAll('.mensch'))alt[e.dataset.id]=e.getBoundingClientRect();
+  p.style.transition='';setz(S.nach);el.innerHTML=gruppe(n);
+  if(!ruhig)for(const e of el.querySelectorAll('.mensch')){const a=alt[e.dataset.id],b=e.getBoundingClientRect();
+   e.animate(a?[{transform:`translate(${a.x-b.x}px,${a.y-b.y}px)`},{transform:'none'}]:[{transform:'translateY(70px)',opacity:0},{transform:'none',opacity:1}],{duration:2000,easing:'ease-in-out'})}
+  setTimeout(()=>{if(id===lauf){S.da=true;zeige()}},ruhig?0:1700)},ruhig?0:1600)}
+function zeige(){
+ for(const s of['start','wechsel','runde','ende','lesen','check'])$('s-'+s).hidden=S.seite!==s;
+ $('uhr').hidden=!['start','wechsel','runde','ende'].includes(S.seite);
+ if(S.seite==='wechsel'){const v=R[S.von],n=R[S.nach];$('w-titel').textContent=v.t+' bis '+n.t.toLowerCase();
+  $('w-text').textContent=!S.da?'Schaut genau hin: Wer wechselt die Seite?':S.nach==='z'?'Ihr habt euer Leben lang eingezahlt. Jetzt seid ihr selbst in Rente.':'Zwei gehen in Rente. Es rücken zu wenige Junge nach.';
+  $('w-zahl').textContent=S.da?`${v.p} zu ${v.r} → ${n.p} zu ${n.r}`:`${v.p} zu ${v.r}`;
+  $('w-weiter').disabled=!S.da;$('direkt').hidden=S.nach==='z'}
+ if(S.seite==='runde'){const q=R[S.runde],r=rente(q,S.b),a=HAT-S.b,erst=S.runde==='alt';
+  $('r-titel').textContent=q.t;$('r-text').textContent=q.x;buehne($('b-runde'),q,S.b);$('beitrag').textContent=eu(S.b);$('minus').disabled=S.b<=0;$('plus').disabled=S.b>=2250;
+  $('i-a').textContent=eu(a);$('i-a').className='num'+(reicht(a)?'':' rot');$('i-a2').textContent=reicht(a)?'Das reicht zum Leben.':`Es fehlen ${eu(BRAUCHT-a)}.`;
+  $('i-r').textContent=eu(r)+(reicht(r)?r>BRAUCHT+.5?', mehr als nötig':', das reicht':`, es fehlen ${eu(BRAUCHT-r)}`);$('i-r').className='num'+(reicht(r)?'':' rot');kosten($('k-runde'),r);
+  $('tipptext').hidden=!S.tipp;$('tipptext').textContent=`Rechnung: ${q.p} Personen × ${eu(S.b)} = ${eu(q.p*S.b)} in der Kasse. ${eu(q.p*S.b)} geteilt durch ${q.r} Rentner = ${eu(r)}.`;$('tipp').textContent=S.tipp?'Tipp ausblenden':'Tipp';
+  $('fest').disabled=erst&&S.b!==q.n;$('fest').textContent=erst?'Geschafft, weiter':'So entscheiden wir'}
+ if(S.seite==='ende'){const mini=q=>`<div class="leute mini">${q.A.map(i=>figur(i,0,2)).join('')}<span class="trenn"></span>${q.R.map(i=>figur(i,1,2)).join('')}</div><small>${q.p} zu ${q.r}</small>`,c=n=>`<td class="${reicht(n)?'':'rot'}">${eu(n)}</td>`;
+  $('tab').innerHTML=Object.keys(R).map(k=>{const q=R[k],b=S.erg[k];return `<tr><td>${q.t}</td><td>${mini(q)}</td>`+(b==null?'<td>–</td><td>–</td><td>–</td>':`<td>${eu(b)}</td>${c(HAT-b)}${c(rente(q,b))}`)+`<td>${eu(q.n)}</td></tr>`}).join('');
+  $('hilfe').hidden=!S.hilfe;$('anfang').hidden=S.hilfe;$('satzhilfe').hidden=S.hilfe;
+  LW.forEach((w,i)=>$('l'+i).textContent=i<S.wort?w:'\u00a0');
+  $('worte').innerHTML=S.wort<3?['mehr','reicht','weniger'].filter(w=>LW.indexOf(w)>=S.wort).map(w=>`<button data-w="${w}">${w}</button>`).join(''):'';
+  if(S.wort===3)$('lob').textContent='Richtig. Übertragt den Satz auf euer Arbeitsblatt.'}
+ if(S.seite==='check'){$('wahl').innerHTML=KOST.map(([k,m,s,g],i)=>`<div class="zeile"><b>${k}</b>`+[['sparsam',s],['mittel',m],['großzügig',g]].map(([n,v],j)=>`<button data-i="${i}" data-j="${j}" aria-pressed="${S.wahl[i]===j}">${n}<small>${eu(v)}</small></button>`).join('')+'</div>').join('');
+  const o=S.wahl.filter(x=>x===null).length,sum=KOST.reduce((t,k,i)=>t+(S.wahl[i]===null?0:[k[2],k[1],k[3]][S.wahl[i]]),0);
+  $('c-summe').textContent=eu(sum);$('c-rest').textContent=o?`noch ${o} ${o===1?'Zeile':'Zeilen'} offen`:'';$('c-auftrag').hidden=$('pruef').hidden=!!o;
+  $('c-loes').hidden=!S.pr;$('c-loes').textContent=`${eu(sum)} − ${eu(RENTE)} = ${eu(sum-RENTE)} Rentenlücke im Monat`}
+}
+function geh(o){Object.assign(S,o);zeige();scrollTo(0,0)}
+const wander=(von,nach)=>{geh({seite:'wechsel',von,nach,da:false});wechsel()};
+$('los').onclick=()=>geh({seite:'runde',runde:'alt',b:0,ende:Date.now()+DAUER*1e3});
+$('zu3').onclick=$('gelesen').onclick=()=>geh({seite:'check',ende:0});
+$('minus').onclick=()=>{S.b-=STUFE;zeige()};$('plus').onclick=()=>{S.b+=STUFE;zeige()};
+$('tipp').onclick=()=>{S.tipp=!S.tipp;zeige()};
+$('direkt').onclick=()=>wander(S.von,'z');
+$('w-weiter').onclick=()=>{lauf++;geh({seite:'runde',runde:S.nach})};
+$('fest').onclick=()=>{S.erg[S.runde]=S.b;S.runde==='alt'?wander('alt','heute'):S.runde==='heute'?wander('heute','z'):geh({seite:'ende'})};
+$('fertig').onclick=()=>geh({seite:'lesen',ende:0});
+$('satzhilfe').onclick=()=>{S.hilfe=true;zeige()};
+$('worte').onclick=e=>{const w=e.target.dataset.w;if(!w)return;if(w===LW[S.wort]){S.wort++;$('lob').textContent=''}else $('lob').textContent='Das passt in diese Lücke nicht. Probiert ein anderes Wort.';zeige()};
+$('neu').onclick=$('c-zur').onclick=()=>{$('lob').textContent='';lauf++;geh(NEU())};
+$('wahl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const {i,j}=b.dataset;S.wahl[i]=+j;S.pr=false;zeige();document.querySelector(`#wahl [data-i="${i}"][data-j="${j}"]`).focus()};
+$('pruef').onclick=()=>{S.pr=true;zeige()};$('c-neu').onclick=()=>geh({wahl:[null,null,null,null,null],pr:false});
+$('z-ok').onclick=()=>{$('zeit').hidden=true;lauf++;geh({seite:'ende',zeitweg:true})};
+function tick(){const r=S.ende?Math.max(0,Math.ceil((S.ende-Date.now())/1e3)):DAUER;$('uhr').textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0');$('uhr').className='num'+(r<=60?' knapp':'');
+ if(!r&&!S.zeitweg&&$('zeit').hidden){$('zeit').hidden=false;$('z-ok').focus()}}
+$('f-a').innerHTML=figur(0,0,2);$('f-r').innerHTML=figur(6,1,2);kosten($('k-start'));setInterval(tick,500);
+const start=d=>{if(d&&d.v===2)S=d;zeige();if(S.seite==='wechsel'&&!S.da)wechsel();else if(S.seite==='wechsel')$('b-wechsel').innerHTML=gruppe(R[S.nach]);tick()},hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body></html>
