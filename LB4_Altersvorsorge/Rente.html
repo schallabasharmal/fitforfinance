@@ -72,14 +72,14 @@ section{display:grid;gap:14px}
   <div class="box regel"><div id="f-r"></div><p><b>Wer in Rente ist,</b> lebt von dem Geld aus der Rentenkasse.</p></div></div>
   <div class="box"><p class="num frage">Zum Leben braucht jeder 1.500 € im Monat</p><div class="kosten" id="k-start"></div><p>Steuern und Krankenversicherung sind schon abgezogen.</p></div>
   <p class="box tipp"><b>Zur Vereinfachung:</b> Preise und Löhne bleiben in allen Jahren gleich, so wie heute. In Wirklichkeit ändern sie sich. So könnt ihr die Jahre besser vergleichen.</p>
-  <div class="reihe"><button class="go" id="los">Los geht’s</button><button id="zu3">Direkt zu Teil 3</button><span>Ihr spielt zu zweit und entscheidet gemeinsam.</span></div>
+  <div class="reihe"><button class="go" id="los">Los geht’s</button><span>Ihr spielt zu zweit und entscheidet gemeinsam.</span></div>
 </section>
 <section id="s-wechsel" hidden>
   <div class="kopf"><h2 id="w-titel"></h2></div>
   <div class="strahl" aria-hidden="true"><i id="punkt"></i><b>1962</b><b>Heute</b><b>2085</b></div>
   <div class="buehne" id="b-wechsel"></div>
   <div class="box" id="w-box" aria-live="polite"><p id="w-text" class="frage"></p><p class="num gross" id="w-zahl"></p></div>
-  <div class="reihe"><button class="go" id="w-weiter">Weiter</button><button id="direkt">Direkt zu 2085</button></div>
+  <div class="reihe"><button class="go" id="w-weiter">Weiter</button></div>
 </section>
 <section id="s-runde" hidden>
   <div class="kopf"><h2 id="r-titel"></h2><p id="r-text"></p></div>
@@ -107,7 +107,7 @@ td{font-weight:800;white-space:nowrap}#c-auftrag{display:grid;gap:8px;margin-top
   <p>Rot heißt: weniger als 1.500 €. 2085 ist eine Schätzung. Zur Vereinfachung sind Preise und Löhne in allen Jahren gleich.</p>
   <p class="num frage">Was heißt das für eure Rente im Jahr 2085?</p>
   <div class="box"><p>Schreibt einen Satz auf euer Arbeitsblatt:</p><p class="satz" id="anfang"><b>Unser Spiel zeigt: …</b></p>
-    <div id="hilfe" hidden><p class="satz">Unser Spiel zeigt: Immer <span class="luecke" id="l0">&nbsp;</span> Menschen zahlen für immer <span class="luecke" id="l1">&nbsp;</span> Rentner ein. Deshalb <span class="luecke" id="l2">&nbsp;</span> das Geld nicht.</p><div class="reihe" id="worte"></div><p id="lob" aria-live="polite"></p></div></div>
+    <div id="hilfe" hidden><p class="satz">Unser Spiel zeigt: Immer <span class="luecke" id="l0">&nbsp;</span> Menschen zahlen für immer <span class="luecke" id="l1">&nbsp;</span> Rentner ein. Deshalb kann ich mich allein auf die <span class="luecke" id="l2">&nbsp;</span> Rente nicht verlassen.</p><div class="reihe" id="worte"></div><p id="lob" aria-live="polite"></p></div></div>
   <div class="reihe"><button class="go" id="fertig">Unser Satz steht</button><button id="satzhilfe">Hilfe beim Satz</button><button id="neu">Neu starten</button></div>
 </section>
 <section id="s-lesen" hidden>
@@ -123,11 +123,11 @@ td{font-weight:800;white-space:nowrap}#c-auftrag{display:grid;gap:8px;margin-top
 @media(max-width:620px){.zeile{grid-template-columns:repeat(3,minmax(0,1fr))}.zeile b{grid-column:1/-1}}
 </style>
 <section id="s-check" hidden>
-  <div class="kopf"><h2>Teil 3: Was brauchst du?</h2><p>Jeder für sich: Wie möchtest du im Alter leben? Tippe in jeder Zeile an, was zu dir passt. Die Preise sind die von heute.</p></div>
+  <div class="kopf"><h2>Teil 3: Was brauchst du?</h2><p>Wählt nacheinander: Wie möchtest du im Alter leben? Tippe in jeder Zeile an, was zu dir passt. Die Preise sind die von heute.</p></div>
   <div class="box" id="wahl"></div>
   <div class="box" aria-live="polite"><div class="summe"><span>Meine Kosten im Monat</span><span class="num" id="c-summe"></span><span id="c-rest"></span></div>
     <div id="c-auftrag" hidden><p>Beispiel für die gesetzliche Rente: <b>1.048 €</b> im Monat. So viel bleibt nach heutigem Stand, wenn jemand 45 Jahre lang 2.800 € brutto verdient hat.</p><p><b>Rechne auf dem Arbeitsblatt:</b> meine Kosten − 1.048 € = meine Rentenlücke. Schreibe danach dein Fazit.</p><p class="num frage" id="c-loes" hidden></p></div></div>
-  <div class="reihe"><button class="go" id="pruef" hidden>Ergebnis prüfen</button><button id="c-neu">Auswahl löschen</button><button id="c-zur">Zurück zum Start</button></div>
+  <div class="reihe"><button class="go" id="pruef" hidden>Ergebnis prüfen</button><button id="c-neu">Jetzt ist mein Partner dran</button><button id="c-zur">Zurück zum Start</button></div>
 </section>
 </main>
 <style>
@@ -143,7 +143,7 @@ const R={alt:{t:'1962',A:[0,1,2,3,4,5],R:[6],n:250,x:'6 Personen zahlen für 1 R
  z:{t:'2085',A:[8,9,10,11],R:[4,5,7],n:1125,x:'4 Jüngere zahlen für 3 Rentner. Einer davon seid ihr. Wie viel sollen die Jüngeren zahlen? (2085 ist eine Schätzung.)'}};
 for(const k in R){R[k].p=R[k].A.length;R[k].r=R[k].R.length}
 const KOST=[['Miete',720,550,1000],['Essen',280,220,400],['Strom, Handy',110,80,160],['Arzt, Kleidung',100,60,180],['Freizeit, unterwegs',290,140,800]];
-const LAGE={alt:0,heute:1,z:2}, LW=['weniger','mehr','reicht'];
+const LAGE={alt:0,heute:1,z:2}, LW=['weniger','mehr','gesetzliche'];
 const NEU=()=>({v:2,seite:'start',von:'alt',nach:'heute',da:false,runde:'alt',b:0,erg:{},tipp:false,hilfe:false,wort:0,ende:0,zeitweg:false,wahl:[null,null,null,null,null],pr:false});
 let S=NEU();
 const eu=n=>Math.round(n).toLocaleString('de-DE')+' €', rente=(q,b)=>q.p*b/q.r, reicht=n=>n>=BRAUCHT-.5;
@@ -178,7 +178,7 @@ function zeige(){
  if(S.seite==='wechsel'){const v=R[S.von],n=R[S.nach];$('w-titel').textContent=v.t+' bis '+n.t.toLowerCase();
   $('w-text').textContent=!S.da?'Schaut genau hin: Wer wechselt die Seite?':S.nach==='z'?'Ihr habt euer Leben lang eingezahlt. Jetzt seid ihr selbst in Rente.':'Zwei gehen in Rente. Es rücken zu wenige Junge nach.';
   $('w-zahl').textContent=S.da?`${v.p} zu ${v.r} → ${n.p} zu ${n.r}`:`${v.p} zu ${v.r}`;
-  $('w-weiter').disabled=!S.da;$('direkt').hidden=S.nach==='z'}
+  $('w-weiter').disabled=!S.da}
  if(S.seite==='runde'){const q=R[S.runde],r=rente(q,S.b),a=HAT-S.b,erst=S.runde==='alt';
   $('r-titel').textContent=q.t;$('r-text').textContent=q.x;buehne($('b-runde'),q,S.b);$('beitrag').textContent=eu(S.b);$('minus').disabled=S.b<=0;$('plus').disabled=S.b>=2250;
   $('i-a').textContent=eu(a);$('i-a').className='num'+(reicht(a)?'':' rot');$('i-a2').textContent=reicht(a)?'Das reicht zum Leben.':`Es fehlen ${eu(BRAUCHT-a)}.`;
@@ -189,8 +189,8 @@ function zeige(){
   $('tab').innerHTML=Object.keys(R).map(k=>{const q=R[k],b=S.erg[k];return `<tr><td>${q.t}</td><td>${mini(q)}</td>`+(b==null?'<td>–</td><td>–</td><td>–</td>':`<td>${eu(b)}</td>${c(HAT-b)}${c(rente(q,b))}`)+`<td>${eu(q.n)}</td></tr>`}).join('');
   $('hilfe').hidden=!S.hilfe;$('anfang').hidden=S.hilfe;$('satzhilfe').hidden=S.hilfe;
   LW.forEach((w,i)=>$('l'+i).textContent=i<S.wort?w:'\u00a0');
-  $('worte').innerHTML=S.wort<3?['mehr','reicht','weniger'].filter(w=>LW.indexOf(w)>=S.wort).map(w=>`<button data-w="${w}">${w}</button>`).join(''):'';
-  if(S.wort===3)$('lob').textContent='Richtig. Übertragt den Satz auf euer Arbeitsblatt.'}
+  $('worte').innerHTML=S.wort<LW.length?['mehr','gesetzliche','weniger'].filter(w=>LW.indexOf(w)>=S.wort).map(w=>`<button data-w="${w}">${w}</button>`).join(''):'';
+  if(S.wort===LW.length)$('lob').textContent='Richtig. Übertragt den Satz auf euer Arbeitsblatt.'}
  if(S.seite==='check'){$('wahl').innerHTML=KOST.map(([k,m,s,g],i)=>`<div class="zeile"><b>${k}</b>`+[['sparsam',s],['mittel',m],['großzügig',g]].map(([n,v],j)=>`<button data-i="${i}" data-j="${j}" aria-pressed="${S.wahl[i]===j}">${n}<small>${eu(v)}</small></button>`).join('')+'</div>').join('');
   const o=S.wahl.filter(x=>x===null).length,sum=KOST.reduce((t,k,i)=>t+(S.wahl[i]===null?0:[k[2],k[1],k[3]][S.wahl[i]]),0);
   $('c-summe').textContent=eu(sum);$('c-rest').textContent=o?`noch ${o} ${o===1?'Zeile':'Zeilen'} offen`:'';$('c-auftrag').hidden=$('pruef').hidden=!!o;
@@ -199,10 +199,9 @@ function zeige(){
 function geh(o){Object.assign(S,o);zeige();scrollTo(0,0)}
 const wander=(von,nach)=>{geh({seite:'wechsel',von,nach,da:false});wechsel()};
 $('los').onclick=()=>geh({seite:'runde',runde:'alt',b:0,ende:Date.now()+DAUER*1e3});
-$('zu3').onclick=$('gelesen').onclick=()=>geh({seite:'check',ende:0});
+$('gelesen').onclick=()=>geh({seite:'check',ende:0});
 $('minus').onclick=()=>{S.b-=STUFE;zeige()};$('plus').onclick=()=>{S.b+=STUFE;zeige()};
 $('tipp').onclick=()=>{S.tipp=!S.tipp;zeige()};
-$('direkt').onclick=()=>wander(S.von,'z');
 $('w-weiter').onclick=()=>{lauf++;geh({seite:'runde',runde:S.nach})};
 $('fest').onclick=()=>{S.erg[S.runde]=S.b;S.runde==='alt'?wander('alt','heute'):S.runde==='heute'?wander('heute','z'):geh({seite:'ende'})};
 $('fertig').onclick=()=>geh({seite:'lesen',ende:0});
@@ -215,7 +214,7 @@ $('z-ok').onclick=()=>{$('zeit').hidden=true;lauf++;geh({seite:'ende',zeitweg:tr
 function tick(){const r=S.ende?Math.max(0,Math.ceil((S.ende-Date.now())/1e3)):DAUER;$('uhr').textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0');$('uhr').className='num'+(r<=60?' knapp':'');
  if(!r&&!S.zeitweg&&$('zeit').hidden){$('zeit').hidden=false;$('z-ok').focus()}}
 $('f-a').innerHTML=figur(0,0,2);$('f-r').innerHTML=figur(6,1,2);kosten($('k-start'));setInterval(tick,500);
-const start=d=>{if(d&&d.v===2)S=d;zeige();if(S.seite==='wechsel'&&!S.da)wechsel();else if(S.seite==='wechsel')$('b-wechsel').innerHTML=gruppe(R[S.nach]);tick()},hot=window.claude?.hot;
+const start=d=>{if(d&&d.v===2)S=d;else if(location.hash==='#teil3')S.seite='check';zeige();if(S.seite==='wechsel'&&!S.da)wechsel();else if(S.seite==='wechsel')$('b-wechsel').innerHTML=gruppe(R[S.nach]);tick()},hot=window.claude?.hot;
 hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
